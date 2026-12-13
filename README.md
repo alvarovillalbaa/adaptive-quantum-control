@@ -1,5 +1,9 @@
 # QP-03 • Adaptive quantum control
 
+[Quantum lab](https://github.com/alvarovillalbaa/quantum) · [Study results](https://github.com/alvarovillalbaa/quantum/blob/main/docs/synthesis/findings.md)
+
+This project imports [photonic-noise](https://github.com/alvarovillalbaa/photonic-noise) from a sibling checkout. The recursive lab checkout provides the pinned version. [Physical scaling](https://github.com/alvarovillalbaa/quantum-physical-laws) consumes the error measurements.
+
 **Hypothesis.** Concentrating calibration attempts when the sign estimate is
 uncertain lowers the residual polarization error of subsequent data photons.
 [Satellite polarization tracking](https://www.nature.com/articles/s41598-026-55812-2)
@@ -8,12 +12,12 @@ motivates the application. This is a synthetic two-state receiver.
 `control.run(seed, cases, policies, angle_rad=...)` returns one row per case.
 Each case supplies an ID, θ in radians, nominal sign persistence ρ, pilot
 detection efficiency, slots, pilot count and optional noise family.
-[QP-01](../photonic-noise/README.md) generates the hidden signs. Every policy
+[QP-01](https://github.com/alvarovillalbaa/photonic-noise) generates the hidden signs. Every policy
 receives the same slot-indexed loss and measurement draws. Each slot carries
 one attempted photon. A lost pilot consumes its slot.
 
 The receiver assumes known θ and nominal ρ even when the noise family
-changes. A detected H pilot is analyzed at the [QP-02](../quantum-experiment-discovery/README.md)
+changes. A detected H pilot is analyzed at the [QP-02](https://github.com/alvarovillalbaa/quantum-experiment-discovery)
 angle. Bayes' rule updates the estimated mean sign m, then the next-slot
 prediction multiplies it by ρ. Before observing any data photon the controller
 uses the correction `atan2(m sin(2θ), cos(2θ))/2` radians. This minimizes
